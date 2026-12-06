@@ -7,5 +7,5 @@ year: '2026'
 tag: POP-UP STORE
 order: 8
 draft: false
-image: /portfolio/KakaoTalk_20260915_162644821.jpg
+image: /portfolio/killit-popup-store.jpg
 ---

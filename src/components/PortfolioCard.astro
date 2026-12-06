@@ -91,21 +91,27 @@ const showClient = client && client !== 'HESEDCORP';
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    filter: saturate(0.92) contrast(1.04);
     transition: transform 0.6s var(--ease-std);
   }
   .pf-tile:hover .pf-photo img {
     transform: scale(1.045);
   }
+  /* 사진 톤 통일: 밝은 배경·글자 들어간 이미지가 섞여도 격자가 한 톤으로 보이도록
+     전체에 얇은 어두운 막 + 위(태그 칩 자리)·아래(제목 자리)를 더 어둡게 */
   .pf-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(10, 10, 10, 0.30) 0%,
-      rgba(10, 10, 10, 0.02) 38%,
-      rgba(10, 10, 10, 0.10) 62%,
-      rgba(10, 10, 10, 0.86) 100%
-    );
+    background:
+      linear-gradient(
+        180deg,
+        rgba(10, 10, 10, 0.50) 0%,
+        rgba(10, 10, 10, 0.08) 34%,
+        rgba(10, 10, 10, 0.14) 58%,
+        rgba(10, 10, 10, 0.90) 100%
+      ),
+      rgba(10, 10, 10, 0.10);
   }
 
   /* ── Meta row (top) ── */

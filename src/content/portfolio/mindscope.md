@@ -7,5 +7,5 @@ year: '2026'
 tag: AI RESEARCH PLATFORM
 order: 3
 draft: false
-image: /portfolio/ms.png
+image: /portfolio/mindscope-platform.jpg
 ---

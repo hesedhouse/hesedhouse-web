@@ -7,5 +7,5 @@ year: '2026'
 tag: ORIGINAL IP GOODS
 order: 7
 draft: false
-image: /portfolio/블랙모델_커플2.png
+image: /portfolio/bricks-goods-black-couple.jpg
 ---
