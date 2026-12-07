@@ -6,6 +6,6 @@ description: 클라이밍 스튜디오 HIGHFLEX의 웹사이트와 인스타그�
 year: '2026'
 tag: WEB & SNS OPERATION
 order: 9
-draft: false
+draft: true
 image: /portfolio/hf.png
 ---

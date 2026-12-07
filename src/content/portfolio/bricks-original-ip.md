@@ -7,5 +7,5 @@ year: '2026'
 tag: ORIGINAL IP
 order: 14
 draft: false
-image: /portfolio/bricks_textlogo.png
+image: /portfolio/bricks-original-ip.jpg
 ---

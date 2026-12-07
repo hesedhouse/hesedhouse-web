@@ -7,5 +7,5 @@ year: '2026'
 tag: AI VIDEO PIPELINE
 order: 17
 draft: false
-image: /portfolio/03_커뮤니티_비포애프터.jpg
+image: /portfolio/shopping-shorts.jpg
 ---

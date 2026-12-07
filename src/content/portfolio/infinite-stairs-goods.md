@@ -7,5 +7,5 @@ year: '2024'
 tag: GAME IP GOODS
 order: 2
 draft: false
-image: /portfolio/3eb794f9e_700x700_95_FIT.jpg
+image: /portfolio/infinite-stairs-goods.jpg
 ---

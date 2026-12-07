@@ -7,5 +7,5 @@ year: '2026'
 tag: RETAIL TECH
 order: 20
 draft: false
-image: /portfolio/ff.jpg
+image: /portfolio/popup-pos.jpg
 ---
