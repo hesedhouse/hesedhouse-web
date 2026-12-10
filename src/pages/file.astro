@@ -1,11 +1,10 @@
 ---
-import PageLayout from "../layouts/PageLayout.astro";
-import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
-// 굿즈중앙박물관 디자인 양식(작업 틀) 목록. 상품 하나 = 시놀로지 번호 폴더 하나(Z:\hesedcorp\03_MD_굿즈\디자인양식\NN_품목_크기\).
-// share = 그 폴더의 시놀로지 공유 링크(AI 원본 등 무거운 파일 포함). 비어 있으면 사이트의 PDF 복사본(pdf)으로 임시 동작.
-// 품목이 늘면 아래 목록에 한 줄 추가 + public/file/ 에 미리보기 PNG 복사.
-// 번호 = 상품(정본: Z 디자인양식\상품번호표.md). 한 상품의 크기별 양식은 sizes 에 나열.
+// 굿즈중앙박물관(헤세드하우스 사업부) 디자인 양식 목록. 헤세드코퍼레이션 메뉴·하단 없이 전용 가벼운 틀(12-10 대표 결정).
+// 번호 = 상품(정본: Z:\hesedcorp\03_MD_굿즈\디자인양식\상품번호표.md). share = 그 상품 폴더의 시놀로지 공유 링크(AI 원본 포함).
+// 품목이 늘면 forms 에 한 줄 추가 + public/file/ 에 미리보기 PNG 복사. 굿중박 도메인이 생기면 이 페이지를 그대로 옮긴다.
+const SHOP = "https://fanfactory2.cafe24.com";
 const forms = [
   {
     no: "01",
@@ -24,86 +23,117 @@ const rules = [
   "초록 점선 = 안전 영역. 글자·로고·중요한 요소는 이 안에 두세요.",
   "파일은 AI·PDF 벡터 권장. 이미지는 실제 크기 150dpi 이상, 색상 모드 CMYK.",
   "글자는 윤곽선(아웃라인) 처리, 안내 글과 선은 인쇄 전 삭제하거나 숨겨 주세요.",
-  "완성한 파일은 hesedhouse.net/upload 에서 올려 주세요. 이름 칸에 주문자 이름과 전화번호 뒷자리 4자리(예: 홍길동_1234).",
 ];
 ---
 
-<PageLayout title="디자인 양식 다운로드" description="굿즈중앙박물관 제작 상품의 디자인 양식(작업 틀)을 내려받으세요." theme="dark">
-  <Hero dark dot eyebrow="Goods Museum" title="Design Templates" subtitle="제작 상품별 디자인 양식(작업 틀)을 내려받아 디자인을 넣어 주세요." />
+<BaseLayout title="디자인 양식 다운로드 | 굿즈중앙박물관" description="굿즈중앙박물관 제작 상품의 디자인 양식(작업 틀)을 내려받으세요." bodyClass="gm">
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2" />
+  </Fragment>
 
-  <section class="file-section">
-    <div class="file-inner">
-      <ul class="file-list">
-        {forms.map((f) => (
-          <li class="file-item">
-            <span class="file-no">{f.no}</span>
-            <div class="file-body">
-              <h2 class="file-name">{f.name} <small>{f.use}</small></h2>
-              <ul class="size-list">
-                {f.sizes.map((s) => (
-                  <li class="size-item">
-                    <span class="size-label">{s.label}</span>
-                    {!f.share && <a class="link" href={s.pdf} download>PDF</a>}
-                    <a class="link" href={s.png} download>PNG</a>
-                  </li>
-                ))}
-              </ul>
-              <img class="file-thumb" src={f.sizes[0].png} alt={`${f.name} 양식 미리보기`} loading="lazy" />
-            </div>
-            <div class="file-actions">
-              {f.share ? (
-                <a class="btn" href={f.share} target="_blank" rel="noopener">양식 폴더 열기 (AI·PDF 전체)</a>
-              ) : (
-                <span class="btn btn--ghost btn--note">폴더 링크 준비 중 · 위 PDF 이용</span>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
+  <header class="gm-head">
+    <a class="gm-logo" href={SHOP}><img src="/file/goods-museum-logo.png" alt="굿즈중앙박물관" /></a>
+    <nav class="gm-nav">
+      <a href="/file">디자인 양식</a>
+      <a href="/upload">파일 올리기</a>
+      <a class="gm-shop" href={SHOP} target="_blank" rel="noopener">쇼핑몰 가기 ↗</a>
+    </nav>
+  </header>
 
-      <div class="file-rules">
-        <h3>작업 규칙</h3>
-        <ol>
-          {rules.map((r) => <li>{r}</li>)}
-        </ol>
-        <p class="file-cta">
-          <a class="btn" href="/upload">완성 파일 올리기 (hesedhouse.net/upload)</a>
-          <a class="btn btn--ghost" href="mailto:goods@hesedhouse.net">goods@hesedhouse.net 문의</a>
-        </p>
+  <main class="gm-main">
+    <section class="gm-hero">
+      <p class="gm-eyebrow">GOODS MUSEUM · DESIGN TEMPLATES</p>
+      <h1>디자인 양식 다운로드</h1>
+      <p class="gm-sub">제작 상품별 양식(작업 틀)을 내려받아 디자인을 넣고, 완성 파일은 <a href="/upload">hesedhouse.net/upload</a> 에 올려 주세요.</p>
+    </section>
+
+    <ul class="gm-list">
+      {forms.map((f) => (
+        <li class="gm-item">
+          <div class="gm-no">{f.no}</div>
+          <div class="gm-body">
+            <h2>{f.name} <small>{f.use}</small></h2>
+            <ul class="gm-sizes">
+              {f.sizes.map((s) => (
+                <li>
+                  <span>{s.label}</span>
+                  {!f.share && <a href={s.pdf} download>PDF</a>}
+                  <a href={s.png} download>PNG</a>
+                </li>
+              ))}
+            </ul>
+            <img class="gm-thumb" src={f.sizes[0].png} alt={`${f.name} 양식 미리보기`} loading="lazy" />
+          </div>
+          <div class="gm-actions">
+            {f.share ? (
+              <a class="gm-btn" href={f.share} target="_blank" rel="noopener">양식 폴더 열기<br /><small>AI · PDF · PNG 전체</small></a>
+            ) : (
+              <span class="gm-btn gm-btn--muted">폴더 링크 준비 중<br /><small>위 PDF 이용</small></span>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <section class="gm-rules">
+      <h3>작업 규칙</h3>
+      <ol>{rules.map((r) => <li>{r}</li>)}</ol>
+      <div class="gm-cta">
+        <a class="gm-btn" href="/upload">완성 파일 올리기<br /><small>이름 칸에 주문자이름_전화 뒷4자리 · 예) 홍길동_1234</small></a>
+        <a class="gm-btn gm-btn--ghost" href="mailto:goods@hesedhouse.net">goods@hesedhouse.net 문의</a>
       </div>
-    </div>
-  </section>
-</PageLayout>
+    </section>
+  </main>
+
+  <footer class="gm-foot">
+    <p><strong>굿즈중앙박물관</strong> · 헤세드하우스 · 경기도 고양시 일산서구 덕이로 24, B103호</p>
+    <p><a href="mailto:goods@hesedhouse.net">goods@hesedhouse.net</a> · <a href={SHOP} target="_blank" rel="noopener">fanfactory2.cafe24.com</a> · 평일 10:00–17:00</p>
+  </footer>
+</BaseLayout>
+
+<style is:global>
+  @font-face { font-family: "Paperlogy"; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Paperlogy"; font-weight: 500; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2") format("woff2"); }
+  @font-face { font-family: "Paperlogy"; font-weight: 700; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2") format("woff2"); }
+  body.gm { margin: 0; background: #fbf7f5; color: #2b2326; font-family: "Paperlogy", "Pretendard", sans-serif; letter-spacing: -0.01em; }
+  body.gm a { color: inherit; }
+</style>
 
 <style>
-  .file-section { padding: 48px 0 96px; }
-  .file-inner { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-  .file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-  .file-item {
-    display: grid; grid-template-columns: 56px 1fr auto; gap: 20px; align-items: start;
-    padding: 24px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: rgba(255,255,255,.03);
-  }
-  .file-no { font-size: 28px; font-weight: 800; letter-spacing: .02em; color: #D96C5A; line-height: 1; }
-  .file-name { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
-  .file-name small { font-size: 13px; font-weight: 500; opacity: .65; margin-left: 10px; }
-  .size-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
-  .size-item { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; opacity: .85; }
-  .link { color: #D96C5A; font-weight: 700; text-decoration: underline; }
-  .btn--note { opacity: .6; cursor: default; }
-  .file-thumb { width: 100%; max-width: 520px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: #fff; }
-  .file-actions { display: flex; flex-direction: column; gap: 10px; min-width: 150px; }
-  .btn {
-    display: inline-block; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; text-align: center;
-    background: #D96C5A; color: #fff; text-decoration: none; border: 1px solid #D96C5A;
-  }
-  .btn--ghost { background: transparent; color: inherit; border-color: rgba(255,255,255,.3); }
-  .file-rules { margin-top: 48px; padding: 28px; border-radius: 16px; background: rgba(255,255,255,.04); }
-  .file-rules h3 { margin: 0 0 12px; font-size: 18px; }
-  .file-rules ol { margin: 0; padding-left: 20px; line-height: 1.8; font-size: 15px; }
-  .file-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
-  @media (max-width: 720px) {
-    .file-item { grid-template-columns: 1fr; }
-    .file-no { font-size: 22px; }
-    .file-actions { flex-direction: row; }
+  .gm-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1040px; margin: 0 auto; padding: 18px 24px; }
+  .gm-logo img { height: 40px; width: auto; display: block; }
+  .gm-nav { display: flex; gap: 20px; align-items: center; font-size: 15px; font-weight: 500; }
+  .gm-nav a { text-decoration: none; }
+  .gm-shop { padding: 8px 14px; border: 1.5px solid #8B1A2B; border-radius: 999px; color: #8B1A2B !important; font-weight: 700; }
+  .gm-main { max-width: 1040px; margin: 0 auto; padding: 24px 24px 80px; }
+  .gm-hero { padding: 36px 0 28px; border-bottom: 2px solid #8B1A2B; margin-bottom: 28px; }
+  .gm-eyebrow { margin: 0 0 10px; font-size: 12px; letter-spacing: .18em; color: #8B1A2B; font-weight: 700; }
+  .gm-hero h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 700; line-height: 1.15; }
+  .gm-sub { margin: 0; font-size: 16px; color: #5a4b4f; line-height: 1.7; }
+  .gm-sub a { color: #8B1A2B; font-weight: 700; }
+  .gm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .gm-item { display: grid; grid-template-columns: 64px 1fr 220px; gap: 20px; align-items: start; padding: 24px; background: #fff; border: 1px solid #ead9dc; border-radius: 18px; }
+  .gm-no { font-size: 32px; font-weight: 700; color: #8B1A2B; line-height: 1; }
+  .gm-body h2 { margin: 2px 0 10px; font-size: 22px; font-weight: 700; }
+  .gm-body h2 small { font-size: 13px; font-weight: 500; color: #7a6a6e; margin-left: 10px; }
+  .gm-sizes { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font-size: 14px; color: #4c3f43; }
+  .gm-sizes li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .gm-sizes a { color: #8B1A2B; font-weight: 700; }
+  .gm-thumb { width: 100%; max-width: 560px; border: 1px solid #ead9dc; border-radius: 8px; background: #fff; display: block; }
+  .gm-actions { display: flex; flex-direction: column; gap: 10px; }
+  .gm-btn { display: block; padding: 14px 18px; border-radius: 14px; background: #8B1A2B; color: #fff !important; text-decoration: none; font-weight: 700; font-size: 15px; text-align: center; line-height: 1.3; border: 1.5px solid #8B1A2B; }
+  .gm-btn small { display: block; font-size: 12px; font-weight: 400; opacity: .85; margin-top: 4px; }
+  .gm-btn--ghost { background: transparent; color: #8B1A2B !important; }
+  .gm-btn--muted { background: #efe4e6; border-color: #efe4e6; color: #8a7a7e !important; }
+  .gm-rules { margin-top: 40px; padding: 28px; background: #f6eeef; border-radius: 18px; }
+  .gm-rules h3 { margin: 0 0 12px; font-size: 18px; }
+  .gm-rules ol { margin: 0; padding-left: 20px; line-height: 1.85; font-size: 15px; color: #4c3f43; }
+  .gm-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .gm-foot { border-top: 1px solid #ead9dc; padding: 22px 24px 40px; text-align: center; font-size: 13px; color: #7a6a6e; line-height: 1.8; }
+  .gm-foot a { color: #8B1A2B; text-decoration: none; }
+  @media (max-width: 760px) {
+    .gm-item { grid-template-columns: 1fr; }
+    .gm-no { font-size: 24px; }
+    .gm-nav { gap: 12px; font-size: 14px; }
   }
 </style>
