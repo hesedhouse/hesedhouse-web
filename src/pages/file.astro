@@ -79,7 +79,7 @@ const rules = [
       <h3>작업 규칙</h3>
       <ol>{rules.map((r) => <li>{r}</li>)}</ol>
       <div class="gm-cta">
-        <a class="gm-btn" href="/upload" target="_blank" rel="noopener">완성 파일 올리기<br /><small>이름 칸에 주문자이름_전화 뒷4자리 · 예) 홍길동_1234</small></a>
+        <a class="gm-btn" href="/upload" target="_blank" rel="noopener">완성 파일 올리기<br /><small>이름 칸: 주문자이름_전화 뒷4자리 (예: 홍길동_1234)</small></a>
         <a class="gm-btn gm-btn--ghost" href="mailto:goods@hesedhouse.net">goods@hesedhouse.net 문의</a>
       </div>
       <p class="gm-alt">업로드가 어려우시면 <a href="http://pf.kakao.com/_ycGxgj" target="_blank" rel="noopener"><strong>카카오톡 채널 "굿즈중앙박물관"</strong></a>이나 <strong>goods@hesedhouse.net</strong> 으로 파일을 보내셔도 됩니다. 주문자 이름과 전화번호 뒷자리 4자리를 함께 적어 주세요.</p>
@@ -128,7 +128,11 @@ const rules = [
   .gm-btn--muted { background: #efe4e6; border-color: #efe4e6; color: #8a7a7e !important; }
   .gm-rules { margin-top: 40px; padding: 28px; background: #f6eeef; border-radius: 18px; }
   .gm-rules h3 { margin: 0 0 12px; font-size: 18px; }
-  .gm-rules ol { margin: 0; padding-left: 20px; line-height: 1.85; font-size: 15px; color: #4c3f43; }
+  .gm-rules ol { margin: 0; padding-left: 22px; line-height: 1.85; font-size: 15px; color: #4c3f43; list-style: decimal; }
+  .gm-rules ol li { padding-left: 2px; }
+  .gm-main, .gm-foot { word-break: keep-all; overflow-wrap: anywhere; }
+  .gm-sizes li span { flex: 1 1 220px; }
+  .gm-btn small { word-break: keep-all; }
   .gm-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
   .gm-alt { margin: 16px 0 0; font-size: 14px; color: #5a4b4f; line-height: 1.7; }
   .gm-alt a { color: #8B1A2B; text-decoration: underline; }
@@ -136,8 +140,23 @@ const rules = [
   .gm-foot a { color: #8B1A2B; text-decoration: none; }
   .gm-legal { font-size: 12px; opacity: .75; }
   @media (max-width: 760px) {
-    .gm-item { grid-template-columns: 1fr; }
+    .gm-head { padding: 14px 16px; }
+    .gm-logo img { height: 28px; }
+    .gm-nav { gap: 10px; font-size: 13px; white-space: nowrap; }
+    .gm-shop { padding: 6px 10px; }
+    .gm-main { padding: 12px 16px 60px; }
+    .gm-hero { padding: 20px 0 20px; }
+    .gm-hero h1 { font-size: 28px; }
+    .gm-sub { font-size: 15px; }
+    .gm-item { grid-template-columns: 1fr; padding: 18px; gap: 12px; }
     .gm-no { font-size: 24px; }
-    .gm-nav { gap: 12px; font-size: 14px; }
+    .gm-body h2 { font-size: 20px; }
+    .gm-body h2 small { display: block; margin: 4px 0 0; }
+    .gm-sizes li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }
+    .gm-rules { padding: 20px 18px; }
+    .gm-rules ol { font-size: 14px; }
+    .gm-cta .gm-btn { width: 100%; }
+    .gm-foot { font-size: 12px; padding: 18px 16px 32px; }
+    .gm-foot .gm-legal { font-size: 11px; }
   }
 </style>
