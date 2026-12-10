@@ -5,24 +5,17 @@ import Hero from "../components/Hero.astro";
 // 굿즈중앙박물관 디자인 양식(작업 틀) 목록. 상품 하나 = 시놀로지 번호 폴더 하나(Z:\hesedcorp\03_MD_굿즈\디자인양식\NN_품목_크기\).
 // share = 그 폴더의 시놀로지 공유 링크(AI 원본 등 무거운 파일 포함). 비어 있으면 사이트의 PDF 복사본(pdf)으로 임시 동작.
 // 품목이 늘면 아래 목록에 한 줄 추가 + public/file/ 에 미리보기 PNG 복사.
+// 번호 = 상품(정본: Z 디자인양식\상품번호표.md). 한 상품의 크기별 양식은 sizes 에 나열.
 const forms = [
   {
     no: "01",
-    name: "응원 슬로건 60×20cm",
-    use: "팬덤 굿즈 기본형",
-    size: "완성 600×200mm · 재단 여유 5mm 포함 610×210mm",
+    name: "응원 슬로건",
+    use: "팬덤 60×20cm · 스포츠 응원 100×20cm",
     share: "",
-    pdf: "/file/01_slogan_60x20.pdf",
-    png: "/file/01_slogan_60x20.png",
-  },
-  {
-    no: "02",
-    name: "응원 슬로건 100×20cm",
-    use: "스포츠 응원 기본형",
-    size: "완성 1000×200mm · 재단 여유 5mm 포함 1010×210mm",
-    share: "",
-    pdf: "/file/02_slogan_100x20.pdf",
-    png: "/file/02_slogan_100x20.png",
+    sizes: [
+      { label: "60×20cm (완성 600×200mm · 재단 여유 포함 610×210mm)", pdf: "/file/01_slogan_60x20.pdf", png: "/file/01_slogan_60x20.png" },
+      { label: "100×20cm (완성 1000×200mm · 재단 여유 포함 1010×210mm)", pdf: "/file/02_slogan_100x20.pdf", png: "/file/02_slogan_100x20.png" },
+    ],
   },
 ];
 
@@ -46,16 +39,23 @@ const rules = [
             <span class="file-no">{f.no}</span>
             <div class="file-body">
               <h2 class="file-name">{f.name} <small>{f.use}</small></h2>
-              <p class="file-size">{f.size}</p>
-              <img class="file-thumb" src={f.png} alt={`${f.name} 양식 미리보기`} loading="lazy" />
+              <ul class="size-list">
+                {f.sizes.map((s) => (
+                  <li class="size-item">
+                    <span class="size-label">{s.label}</span>
+                    {!f.share && <a class="link" href={s.pdf} download>PDF</a>}
+                    <a class="link" href={s.png} download>PNG</a>
+                  </li>
+                ))}
+              </ul>
+              <img class="file-thumb" src={f.sizes[0].png} alt={`${f.name} 양식 미리보기`} loading="lazy" />
             </div>
             <div class="file-actions">
               {f.share ? (
-                <a class="btn" href={f.share} target="_blank" rel="noopener">양식 폴더 열기 (AI·PDF)</a>
+                <a class="btn" href={f.share} target="_blank" rel="noopener">양식 폴더 열기 (AI·PDF 전체)</a>
               ) : (
-                <a class="btn" href={f.pdf} download>PDF 내려받기</a>
+                <span class="btn btn--ghost btn--note">폴더 링크 준비 중 · 위 PDF 이용</span>
               )}
-              <a class="btn btn--ghost" href={f.png} download>PNG 미리보기</a>
             </div>
           </li>
         ))}
@@ -86,7 +86,10 @@ const rules = [
   .file-no { font-size: 28px; font-weight: 800; letter-spacing: .02em; color: #D96C5A; line-height: 1; }
   .file-name { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
   .file-name small { font-size: 13px; font-weight: 500; opacity: .65; margin-left: 10px; }
-  .file-size { margin: 0 0 14px; font-size: 14px; opacity: .75; }
+  .size-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+  .size-item { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; opacity: .85; }
+  .link { color: #D96C5A; font-weight: 700; text-decoration: underline; }
+  .btn--note { opacity: .6; cursor: default; }
   .file-thumb { width: 100%; max-width: 520px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: #fff; }
   .file-actions { display: flex; flex-direction: column; gap: 10px; min-width: 150px; }
   .btn {
