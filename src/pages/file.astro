@@ -2,14 +2,16 @@
 import PageLayout from "../layouts/PageLayout.astro";
 import Hero from "../components/Hero.astro";
 
-// 굿즈중앙박물관 디자인 양식(작업 틀) 다운로드. 정본: Z:\hesedcorp\03_MD_굿즈\디자인양식\NN_품목_크기\
-// 품목이 늘면 아래 목록에 한 줄 추가 + public/file/ 에 파일 복사.
+// 굿즈중앙박물관 디자인 양식(작업 틀) 목록. 상품 하나 = 시놀로지 번호 폴더 하나(Z:\hesedcorp\03_MD_굿즈\디자인양식\NN_품목_크기\).
+// share = 그 폴더의 시놀로지 공유 링크(AI 원본 등 무거운 파일 포함). 비어 있으면 사이트의 PDF 복사본(pdf)으로 임시 동작.
+// 품목이 늘면 아래 목록에 한 줄 추가 + public/file/ 에 미리보기 PNG 복사.
 const forms = [
   {
     no: "01",
     name: "응원 슬로건 60×20cm",
     use: "팬덤 굿즈 기본형",
     size: "완성 600×200mm · 재단 여유 5mm 포함 610×210mm",
+    share: "",
     pdf: "/file/01_slogan_60x20.pdf",
     png: "/file/01_slogan_60x20.png",
   },
@@ -18,6 +20,7 @@ const forms = [
     name: "응원 슬로건 100×20cm",
     use: "스포츠 응원 기본형",
     size: "완성 1000×200mm · 재단 여유 5mm 포함 1010×210mm",
+    share: "",
     pdf: "/file/02_slogan_100x20.pdf",
     png: "/file/02_slogan_100x20.png",
   },
@@ -47,7 +50,11 @@ const rules = [
               <img class="file-thumb" src={f.png} alt={`${f.name} 양식 미리보기`} loading="lazy" />
             </div>
             <div class="file-actions">
-              <a class="btn" href={f.pdf} download>PDF 내려받기</a>
+              {f.share ? (
+                <a class="btn" href={f.share} target="_blank" rel="noopener">양식 폴더 열기 (AI·PDF)</a>
+              ) : (
+                <a class="btn" href={f.pdf} download>PDF 내려받기</a>
+              )}
               <a class="btn btn--ghost" href={f.png} download>PNG 미리보기</a>
             </div>
           </li>
