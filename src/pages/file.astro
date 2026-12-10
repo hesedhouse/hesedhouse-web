@@ -35,7 +35,7 @@ const rules = [
     <a class="gm-logo" href={SHOP}><img src="/file/goods-museum-logo.png" alt="굿즈중앙박물관" /></a>
     <nav class="gm-nav">
       <a href="/file">디자인 양식</a>
-      <a href="/upload">파일 올리기</a>
+      <a href="/upload" target="_blank" rel="noopener">파일 올리기</a>
       <a class="gm-shop" href={SHOP} target="_blank" rel="noopener">쇼핑몰 가기 ↗</a>
     </nav>
   </header>
@@ -44,7 +44,7 @@ const rules = [
     <section class="gm-hero">
       <p class="gm-eyebrow">GOODS MUSEUM · DESIGN TEMPLATES</p>
       <h1>디자인 양식 다운로드</h1>
-      <p class="gm-sub">제작 상품별 양식(작업 틀)을 내려받아 디자인을 넣고, 완성 파일은 <a href="/upload">hesedhouse.net/upload</a> 에 올려 주세요.</p>
+      <p class="gm-sub">제작 상품별 양식(작업 틀)을 내려받아 디자인을 넣고, 완성 파일은 <a href="/upload" target="_blank" rel="noopener">hesedhouse.net/upload</a> 에 올려 주세요.</p>
     </section>
 
     <ul class="gm-list">
@@ -79,7 +79,7 @@ const rules = [
       <h3>작업 규칙</h3>
       <ol>{rules.map((r) => <li>{r}</li>)}</ol>
       <div class="gm-cta">
-        <a class="gm-btn" href="/upload">완성 파일 올리기<br /><small>이름 칸에 주문자이름_전화 뒷4자리 · 예) 홍길동_1234</small></a>
+        <a class="gm-btn" href="/upload" target="_blank" rel="noopener">완성 파일 올리기<br /><small>이름 칸에 주문자이름_전화 뒷4자리 · 예) 홍길동_1234</small></a>
         <a class="gm-btn gm-btn--ghost" href="mailto:goods@hesedhouse.net">goods@hesedhouse.net 문의</a>
       </div>
     </section>
