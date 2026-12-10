@@ -1,0 +1,99 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Hero from "../components/Hero.astro";
+
+// 굿즈중앙박물관 디자인 양식(작업 틀) 다운로드. 정본: Z:\hesedcorp\03_MD_굿즈\디자인양식\NN_품목_크기\
+// 품목이 늘면 아래 목록에 한 줄 추가 + public/file/ 에 파일 복사.
+const forms = [
+  {
+    no: "01",
+    name: "응원 슬로건 60×20cm",
+    use: "팬덤 굿즈 기본형",
+    size: "완성 600×200mm · 재단 여유 5mm 포함 610×210mm",
+    pdf: "/file/01_slogan_60x20.pdf",
+    png: "/file/01_slogan_60x20.png",
+  },
+  {
+    no: "02",
+    name: "응원 슬로건 100×20cm",
+    use: "스포츠 응원 기본형",
+    size: "완성 1000×200mm · 재단 여유 5mm 포함 1010×210mm",
+    pdf: "/file/02_slogan_100x20.pdf",
+    png: "/file/02_slogan_100x20.png",
+  },
+];
+
+const rules = [
+  "빨간 실선 = 완성 크기(재단선). 주황 점선 = 재단 여유, 배경·사진은 여기까지 채워 주세요.",
+  "초록 점선 = 안전 영역. 글자·로고·중요한 요소는 이 안에 두세요.",
+  "파일은 AI·PDF 벡터 권장. 이미지는 실제 크기 150dpi 이상, 색상 모드 CMYK.",
+  "글자는 윤곽선(아웃라인) 처리, 안내 글과 선은 인쇄 전 삭제하거나 숨겨 주세요.",
+  "완성한 파일은 hesedhouse.net/upload 에서 올려 주세요. 이름 칸에 주문자 이름과 전화번호 뒷자리 4자리(예: 홍길동_1234).",
+];
+---
+
+<PageLayout title="디자인 양식 다운로드" description="굿즈중앙박물관 제작 상품의 디자인 양식(작업 틀)을 내려받으세요." theme="dark">
+  <Hero dark dot eyebrow="Goods Museum" title="Design Templates" subtitle="제작 상품별 디자인 양식(작업 틀)을 내려받아 디자인을 넣어 주세요." />
+
+  <section class="file-section">
+    <div class="file-inner">
+      <ul class="file-list">
+        {forms.map((f) => (
+          <li class="file-item">
+            <span class="file-no">{f.no}</span>
+            <div class="file-body">
+              <h2 class="file-name">{f.name} <small>{f.use}</small></h2>
+              <p class="file-size">{f.size}</p>
+              <img class="file-thumb" src={f.png} alt={`${f.name} 양식 미리보기`} loading="lazy" />
+            </div>
+            <div class="file-actions">
+              <a class="btn" href={f.pdf} download>PDF 내려받기</a>
+              <a class="btn btn--ghost" href={f.png} download>PNG 미리보기</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="file-rules">
+        <h3>작업 규칙</h3>
+        <ol>
+          {rules.map((r) => <li>{r}</li>)}
+        </ol>
+        <p class="file-cta">
+          <a class="btn" href="/upload">완성 파일 올리기 (hesedhouse.net/upload)</a>
+          <a class="btn btn--ghost" href="mailto:goods@hesedhouse.net">goods@hesedhouse.net 문의</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .file-section { padding: 48px 0 96px; }
+  .file-inner { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .file-item {
+    display: grid; grid-template-columns: 56px 1fr auto; gap: 20px; align-items: start;
+    padding: 24px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: rgba(255,255,255,.03);
+  }
+  .file-no { font-size: 28px; font-weight: 800; letter-spacing: .02em; color: #D96C5A; line-height: 1; }
+  .file-name { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+  .file-name small { font-size: 13px; font-weight: 500; opacity: .65; margin-left: 10px; }
+  .file-size { margin: 0 0 14px; font-size: 14px; opacity: .75; }
+  .file-thumb { width: 100%; max-width: 520px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: #fff; }
+  .file-actions { display: flex; flex-direction: column; gap: 10px; min-width: 150px; }
+  .btn {
+    display: inline-block; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; text-align: center;
+    background: #D96C5A; color: #fff; text-decoration: none; border: 1px solid #D96C5A;
+  }
+  .btn--ghost { background: transparent; color: inherit; border-color: rgba(255,255,255,.3); }
+  .file-rules { margin-top: 48px; padding: 28px; border-radius: 16px; background: rgba(255,255,255,.04); }
+  .file-rules h3 { margin: 0 0 12px; font-size: 18px; }
+  .file-rules ol { margin: 0; padding-left: 20px; line-height: 1.8; font-size: 15px; }
+  .file-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+  @media (max-width: 720px) {
+    .file-item { grid-template-columns: 1fr; }
+    .file-no { font-size: 22px; }
+    .file-actions { flex-direction: row; }
+  }
+</style>
