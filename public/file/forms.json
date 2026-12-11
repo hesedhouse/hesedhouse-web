@@ -11,12 +11,12 @@
       "sub": "팬덤 60×20cm · 스포츠 응원 100×20cm",
       "sizes": [
         {
-          "label": "60×20cm (완성 600×200mm · 재단 여유 포함 610×210mm)",
+          "label": "60×20cm (완성 600×200mm · 재단 여유 포함 620×220mm)",
           "png": "https://hesedhouse.net/file/01_slogan_60x20.png",
           "pdf": "https://hesedhouse.net/file/01_slogan_60x20.pdf"
         },
         {
-          "label": "100×20cm (완성 1000×200mm · 재단 여유 포함 1010×210mm)",
+          "label": "100×20cm (완성 1000×200mm · 재단 여유 포함 1020×220mm)",
           "png": "https://hesedhouse.net/file/02_slogan_100x20.png",
           "pdf": "https://hesedhouse.net/file/02_slogan_100x20.pdf"
         }
@@ -25,7 +25,10 @@
       "folder": "http://gofile.me/56Klm/VBZ3IxOkq",
       "folder_note": "AI · PDF · PNG 전체",
       "show": true,
-      "slug": "slogan"
+      "slug": "slogan",
+      "products": [
+        89
+      ]
     },
     {
       "no": "02",
