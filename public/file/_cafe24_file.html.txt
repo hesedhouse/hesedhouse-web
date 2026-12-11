@@ -1,0 +1,98 @@
+<!--@layout(/layout/basic/main.html)-->
+<!-- 굿즈중앙박물관 디자인 양식 페이지 (goodsmuseum.kr/file.html) · 목록은 https://hesedhouse.net/file/forms.json 에서 읽음 (2026-12-11). 상품 추가는 그 JSON 만 고치면 됨 -->
+<style>
+.gm-main{max-width:1040px;margin:0 auto;padding:24px 24px 80px;color:#2b2326;font-family:Paperlogy,Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;text-align:left;line-height:1.5}
+.gm-main a{color:inherit}
+.gm-hero{padding:36px 0 28px;border-bottom:2px solid #8B1A2B;margin-bottom:28px}
+.gm-eyebrow{margin:0 0 10px;font-size:12px;letter-spacing:.18em;color:#8b1a2b;font-weight:700}
+.gm-hero h1{margin:0 0 12px;font-size:clamp(30px,5vw,44px);font-weight:700;line-height:1.15}
+.gm-sub{margin:0;font-size:16px;color:#5a4b4f;line-height:1.7}
+.gm-sub a{color:#8b1a2b;font-weight:700}
+.gm-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.gm-item{display:grid;grid-template-columns:64px 1fr 220px;gap:20px;align-items:start;padding:24px;background:#fff;border:1px solid #ead9dc;border-radius:18px}
+.gm-no{font-size:32px;font-weight:700;color:#8b1a2b;line-height:1}
+.gm-body h2{margin:2px 0 10px;font-size:22px;font-weight:700}
+.gm-body h2 small{font-size:13px;font-weight:500;color:#7a6a6e;margin-left:10px}
+.gm-sizes{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;font-size:14px;color:#4c3f43}
+.gm-sizes li{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gm-sizes li span{flex:1 1 220px}
+.gm-sizes a{color:#8b1a2b;font-weight:700}
+.gm-thumb{width:100%;max-width:560px;border:1px solid #ead9dc;border-radius:8px;background:#fff;display:block}
+.gm-actions{display:flex;flex-direction:column;gap:10px}
+.gm-btn{display:block;padding:14px 18px;border-radius:14px;background:#8b1a2b;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;text-align:center;line-height:1.3;border:1.5px solid #8B1A2B}
+.gm-btn small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:4px;word-break:keep-all}
+.gm-btn--ghost{background:transparent;color:#8b1a2b!important}
+.gm-rules{margin-top:40px;padding:28px;background:#f6eeef;border-radius:18px}
+.gm-rules h3{margin:0 0 12px;font-size:18px}
+.gm-rules ol{margin:0;padding-left:22px;line-height:1.85;font-size:15px;color:#4c3f43;list-style:decimal}
+.gm-rules ol li{padding-left:2px;list-style:decimal}
+.gm-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.gm-alt{margin:16px 0 0;font-size:14px;color:#5a4b4f;line-height:1.7}
+.gm-alt a{color:#8b1a2b;text-decoration:underline}
+@media(max-width:760px){
+.gm-main{padding:12px 16px 60px}
+.gm-hero{padding:20px 0}
+.gm-hero h1{font-size:28px}
+.gm-sub{font-size:15px}
+.gm-item{grid-template-columns:1fr;padding:18px;gap:12px}
+.gm-no{font-size:24px}
+.gm-body h2{font-size:20px}
+.gm-body h2 small{display:block;margin:4px 0 0}
+.gm-sizes li{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.gm-rules{padding:20px 18px}
+.gm-rules ol{font-size:14px}
+.gm-cta .gm-btn{width:100%}
+}
+.gm-note{padding:24px;background:#fff;border:1px dashed #ead9dc;border-radius:18px;color:#5a4b4f;font-size:15px;line-height:1.7}
+.gm-note a{color:#8b1a2b;font-weight:700}
+</style>
+<main class="gm-main">
+  <section class="gm-hero">
+    <p class="gm-eyebrow">GOODS MUSEUM · DESIGN TEMPLATES</p>
+    <h1>디자인 양식 다운로드</h1>
+    <p class="gm-sub">제작 상품별 양식(작업 틀)을 내려받아 디자인을 넣고, 완성 파일은 <a href="/upload.html" target="_blank" rel="noopener">goodsmuseum.kr/upload.html</a> 에 올려 주세요.</p>
+  </section>
+
+  <ul class="gm-list" id="gmList"><li class="gm-note">양식 목록을 불러오는 중입니다…</li></ul>
+<script>
+(function(){
+  var SRC='https://hesedhouse.net/file/forms.json';
+  var list=document.getElementById('gmList');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fail(){list.innerHTML='<li class="gm-note">양식 목록을 불러오지 못했습니다. 새로고침해 보시고, 계속 안 되면 <a href="http://pf.kakao.com/_ycGxgj" target="_blank" rel="noopener">카카오톡 채널 "굿즈중앙박물관"</a> 또는 goods@hesedhouse.net 으로 양식을 요청해 주세요.</li>';}
+  function render(d){
+    var items=(d.items||[]).filter(function(i){return i.show!==false;});
+    if(!items.length){list.innerHTML='<li class="gm-note">준비 중인 양식이 없습니다.</li>';return;}
+    list.innerHTML=items.map(function(i){
+      var sizes=(i.sizes||[]).map(function(s){
+        var links=[];
+        if(s.png) links.push('<a href="'+esc(s.png)+'" download target="_blank" rel="noopener">PNG</a>');
+        if(s.pdf) links.push('<a href="'+esc(s.pdf)+'" download target="_blank" rel="noopener">PDF</a>');
+        return '<li><span>'+esc(s.label)+'</span> '+links.join(' · ')+'</li>';
+      }).join('');
+      var thumb=i.thumb?'<img class="gm-thumb" src="'+esc(i.thumb)+'" alt="'+esc(i.name)+' 양식 미리보기" loading="lazy">':'';
+      var btn=i.folder?'<a class="gm-btn" href="'+esc(i.folder)+'" target="_blank" rel="noopener">양식 폴더 열기<br><small>'+esc(i.folder_note||'AI · PDF · PNG 전체')+'</small></a>':'';
+      return '<li class="gm-item"><div class="gm-no">'+esc(i.no)+'</div><div class="gm-body"><h2>'+esc(i.name)+(i.sub?' <small>'+esc(i.sub)+'</small>':'')+'</h2>'+(sizes?'<ul class="gm-sizes">'+sizes+'</ul>':'')+thumb+'</div><div class="gm-actions">'+btn+'</div></li>';
+    }).join('');
+  }
+  try{
+    fetch(SRC+'?t='+Math.floor(Date.now()/300000),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(render).catch(fail);
+  }catch(e){fail();}
+})();
+</script>
+
+  <section class="gm-rules">
+    <h3>작업 규칙</h3>
+    <ol>
+      <li>빨간 실선 = 완성 크기(재단선). 주황 점선 = 재단 여유, 배경·사진은 여기까지 채워 주세요.</li>
+      <li>초록 점선 = 안전 영역. 글자·로고·중요한 요소는 이 안에 두세요.</li>
+      <li>파일은 AI·PDF 벡터 권장. 이미지는 실제 크기 150dpi 이상, 색상 모드 CMYK.</li>
+      <li>글자는 윤곽선(아웃라인) 처리, 안내 글과 선은 인쇄 전 삭제하거나 숨겨 주세요.</li>
+    </ol>
+    <div class="gm-cta">
+      <a class="gm-btn" href="/upload.html" target="_blank" rel="noopener">완성 파일 올리기<br><small>이름 칸: 주문자이름_전화 뒷4자리 (예: 홍길동_1234)</small></a>
+      <a class="gm-btn gm-btn--ghost" href="mailto:goods@hesedhouse.net">goods@hesedhouse.net 문의</a>
+    </div>
+    <p class="gm-alt">업로드가 어려우시면 <a href="http://pf.kakao.com/_ycGxgj" target="_blank" rel="noopener"><strong>카카오톡 채널 "굿즈중앙박물관"</strong></a>이나 <strong>goods@hesedhouse.net</strong> 으로 파일을 보내셔도 됩니다. 주문자 이름과 전화번호 뒷자리 4자리를 함께 적어 주세요.</p>
+  </section>
+</main>

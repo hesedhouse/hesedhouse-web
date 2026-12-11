@@ -1,0 +1,27 @@
+{
+  "_comment": "굿즈중앙박물관 디자인 양식 목록. goodsmuseum.kr/file.html 이 이 파일을 읽어 그린다. 정본 번호는 Z:\\hesedcorp\\03_MD_굿즈\\디자인양식\\상품번호표.md. 상품 추가 = items 에 항목 추가 + public/file/ 에 PNG 넣고 발행(git push). show:false 면 숨김.",
+  "updated": "2026-12-11",
+  "upload": "/upload.html",
+  "kakao": "http://pf.kakao.com/_ycGxgj",
+  "email": "goods@hesedhouse.net",
+  "items": [
+    {
+      "no": "01",
+      "name": "응원 슬로건",
+      "sub": "팬덤 60×20cm · 스포츠 응원 100×20cm",
+      "sizes": [
+        { "label": "60×20cm (완성 600×200mm · 재단 여유 포함 610×210mm)", "png": "https://hesedhouse.net/file/01_slogan_60x20.png", "pdf": "https://hesedhouse.net/file/01_slogan_60x20.pdf" },
+        { "label": "100×20cm (완성 1000×200mm · 재단 여유 포함 1010×210mm)", "png": "https://hesedhouse.net/file/02_slogan_100x20.png", "pdf": "https://hesedhouse.net/file/02_slogan_100x20.pdf" }
+      ],
+      "thumb": "https://hesedhouse.net/file/01_slogan_60x20.png",
+      "folder": "http://gofile.me/56Klm/VBZ3IxOkq",
+      "folder_note": "AI · PDF · PNG 전체",
+      "show": true
+    },
+    { "no": "02", "name": "우치와(응원 부채)", "sub": "크기 확정 대기", "sizes": [], "thumb": "", "folder": "", "show": false },
+    { "no": "03", "name": "포토카드", "sub": "크기 확정 대기", "sizes": [], "thumb": "", "folder": "", "show": false },
+    { "no": "04", "name": "스티커", "sub": "크기 확정 대기", "sizes": [], "thumb": "", "folder": "", "show": false },
+    { "no": "05", "name": "컵홀더", "sub": "크기 확정 대기", "sizes": [], "thumb": "", "folder": "", "show": false },
+    { "no": "06", "name": "아크릴 키링", "sub": "크기 확정 대기", "sizes": [], "thumb": "", "folder": "", "show": false }
+  ]
+}
