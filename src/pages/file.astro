@@ -16,6 +16,25 @@ const forms = [
       { label: "100×20cm (완성 1000×200mm · 재단 여유 포함 1010×210mm)", pdf: "/file/02_slogan_100x20.pdf", png: "/file/02_slogan_100x20.png" },
     ],
   },
+  {
+    no: "02",
+    name: "이미지피켓(우치와)",
+    use: "미니 10cm 원형 · 대왕 30cm 원형 (앞·뒤 + 손잡이)",
+    share: "",
+    sizes: [
+      { label: "미니 10cm 원형 (작업선 10cm · 재단선 9.6cm, 앞·뒤 2면)", pdf: "/file/02_picket_10cm.pdf", png: "/file/02_picket_10cm.png" },
+      { label: "대왕 30cm 원형 (작업선 29.5cm · 칼선 29cm, 손잡이 3.1cm 원 2개)", pdf: "/file/02_picket_30cm.pdf", png: "/file/02_picket_30cm.png" },
+    ],
+  },
+  {
+    no: "03",
+    name: "미니피켓 키링",
+    use: "6cm 원형 피켓 모양 · 앞·뒤 2면",
+    share: "",
+    sizes: [
+      { label: "6cm (작업 62×62mm · 칼선 60mm, 아래 손잡이 홈)", pdf: "", png: "/file/03_minipicket_keyring_6cm.png" },
+    ],
+  },
 ];
 
 const rules = [
@@ -57,7 +76,7 @@ const rules = [
               {f.sizes.map((s) => (
                 <li>
                   <span>{s.label}</span>
-                  {!f.share && <a href={s.pdf} download>PDF</a>}
+                  {!f.share && s.pdf && <a href={s.pdf} download>PDF</a>}
                   <a href={s.png} download>PNG</a>
                 </li>
               ))}

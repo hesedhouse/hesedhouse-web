@@ -1,6 +1,6 @@
 {
   "_comment": "굿즈중앙박물관 디자인 양식 목록. goodsmuseum.kr/file.html 이 이 파일을 읽어 그린다. 정본 번호는 Z:\\hesedcorp\\03_MD_굿즈\\디자인양식\\상품번호표.md. 상품 추가 = items 에 항목 추가 + public/file/ 에 PNG 넣고 발행(git push). show:false 면 숨김. 헤세드OS 쇼핑몰 › 디자인 양식 화면에서도 등록·수정·숨김(=이 파일을 고치고 push).",
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "upload": "/upload.html",
   "kakao": "http://pf.kakao.com/_ycGxgj",
   "email": "goods@hesedhouse.net",
@@ -33,25 +33,42 @@
     },
     {
       "no": "02",
-      "name": "우치와(응원 부채)",
-      "sub": "크기 확정 대기",
-      "sizes": [],
-      "thumb": "",
+      "name": "이미지피켓(우치와)",
+      "sub": "미니 10cm 원형 · 대왕 30cm 원형 (앞·뒤 + 손잡이)",
+      "sizes": [
+        {
+          "label": "미니 10cm 원형 (작업선 10cm · 재단선 9.6cm, 앞·뒤 2면)",
+          "png": "https://hesedhouse.net/file/02_picket_10cm.png",
+          "pdf": "https://hesedhouse.net/file/02_picket_10cm.pdf"
+        },
+        {
+          "label": "대왕 30cm 원형 (작업선 29.5cm · 칼선 29cm, 손잡이 3.1cm 원 2개)",
+          "png": "https://hesedhouse.net/file/02_picket_30cm.png",
+          "pdf": "https://hesedhouse.net/file/02_picket_30cm.pdf"
+        }
+      ],
+      "thumb": "https://hesedhouse.net/file/02_picket_30cm.png",
       "folder": "",
-      "show": false,
-      "slug": "uchiwa",
-      "folder_note": "AI · PDF · PNG 전체"
+      "folder_note": "AI · PSD 원본 (공유 링크 준비 중)",
+      "show": true,
+      "slug": "picket"
     },
     {
       "no": "03",
-      "name": "포토카드",
-      "sub": "크기 확정 대기",
-      "sizes": [],
-      "thumb": "",
+      "name": "미니피켓 키링",
+      "sub": "6cm 원형 피켓 모양 · 앞·뒤 2면",
+      "sizes": [
+        {
+          "label": "6cm (작업 62×62mm · 칼선 60mm, 아래 손잡이 홈)",
+          "png": "https://hesedhouse.net/file/03_minipicket_keyring_6cm.png",
+          "pdf": ""
+        }
+      ],
+      "thumb": "https://hesedhouse.net/file/03_minipicket_keyring_6cm.png",
       "folder": "",
-      "show": false,
-      "slug": "photocard",
-      "folder_note": "AI · PDF · PNG 전체"
+      "folder_note": "AI · PSD 원본 (공유 링크 준비 중)",
+      "show": true,
+      "slug": "minipicket-keyring"
     },
     {
       "no": "04",
@@ -84,6 +101,17 @@
       "folder": "",
       "show": false,
       "slug": "keyring",
+      "folder_note": "AI · PDF · PNG 전체"
+    },
+    {
+      "no": "07",
+      "name": "포토카드",
+      "sub": "크기 확정 대기",
+      "sizes": [],
+      "thumb": "",
+      "folder": "",
+      "show": false,
+      "slug": "photocard",
       "folder_note": "AI · PDF · PNG 전체"
     }
   ]
