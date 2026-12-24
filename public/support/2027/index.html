@@ -222,7 +222,7 @@ function ok(d){
   if(st.q){ const q=st.q.toLowerCase(); if(!(d.title+' '+d.program+' '+d.gov+' '+d.operator+' '+d.target+' '+d.support+' '+d.summary).toLowerCase().includes(q)) return false; }
   return true; }
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const won=d=>d.budget!=null?(d.budget>=1?(Math.round(d.budget*10)/10).toLocaleString()+'억':Math.round(d.budget*10000).toLocaleString()+'만원'):(d.budget_raw&&/비예산/.test(d.budget_raw)?'비예산':'-');
+const won=d=>d.budget?(d.budget>=1?(Math.round(d.budget*10)/10).toLocaleString()+'억':Math.round(d.budget*10000).toLocaleString()+'만원'):(d.budget_total?'사업예산 '+(Math.round(d.budget_total*10)/10).toLocaleString()+'억':(d.budget_raw&&/비예산/.test(d.budget_raw)?'비예산':'-'));
 const region=d=>d.level==='central'?'전국':(d.sigungu||d.sido+' 광역');
 function whenText(d){ if(d.when==='always') return '상시'; if(d.when==='tbd') return d.when_raw&&d.when_raw!=='-'?d.when_raw:'공고 시기 미정'; return (d.when==='now'?"’26.":"’27.")+d.months.map(m=>m+'월').join('·'); }
 function card(d){ return `<button class="card" data-id="${d.id}"><div class="tp"><span class="m">${esc(d.type)}</span><span class="r">${esc(region(d))}</span>${d.level==='central'?'<span>중앙부처</span>':''}</div><h4>${esc(d.title)}</h4><div class="tg">${esc(d.target)}</div><div class="bt"><span>${esc(d.gov.split(' / ')[0])}</span><span>공고예산 <b>${won(d)}</b></span></div></button>`; }
