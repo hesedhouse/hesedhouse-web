@@ -2,7 +2,7 @@
 title: "홈페이지 운영 대행 범위와 비용: AI 시대 소상공인 가이드"
 description: "홈페이지 운영 대행에 포함되는 업무, 월 비용 구조, AI 자동화로 달라진 점, 업체 선택 전 확인할 질문을 소상공인 기준으로 정리했습니다."
 pubDate: 2026-12-24
-category: "trend-ai"
+category: "ai-biz"
 author: "indeok"
 tags: ["홈페이지 운영 대행", "소상공인 홈페이지", "AI 웹사이트 관리", "웹사이트 유지보수", "홈페이지 비용"]
 draft: false

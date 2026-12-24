@@ -7,9 +7,12 @@ interface Props {
   year?: string;
   tag?: string;
   image?: string;
+  link?: string;
 }
 
-const { category, client, title, description, year, tag, image } = Astro.props;
+const { category, client, title, description, year, tag, image, link } = Astro.props;
+const Tag = link ? 'a' : 'article';
+const linkAttrs = link ? { href: link, target: '_blank', rel: 'noopener' } : {};
 
 const categoryLabels: Record<string, string> = {
   ip: 'IP LICENSE',
@@ -24,7 +27,7 @@ const label = tag || categoryLabels[category];
 const showClient = client && client !== 'HESEDCORP';
 ---
 
-<article class={`pf-tile ${image ? 'has-photo' : 'is-type'}`}>
+<Tag class={`pf-tile ${image ? 'has-photo' : 'is-type'} ${link ? 'has-link' : ''}`} {...linkAttrs}>
   {image && (
     <div class="pf-photo">
       <img src={image} alt={title} loading="lazy" />
@@ -42,10 +45,13 @@ const showClient = client && client !== 'HESEDCORP';
     {showClient && <span class="pf-client">{client}</span>}
     <h3 class="pf-title">{title}</h3>
     {!image && description && <p class="pf-desc">{description}</p>}
+    {link && <span class="pf-open">열어 보기 ↗</span>}
   </div>
-</article>
+</Tag>
 
 <style>
+  a.pf-tile { text-decoration: none; color: inherit; display: block; }
+  .pf-open { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #00D9B8; }
   /* ── Tile base — self-contained dark tile ── */
   .pf-tile {
     position: relative;

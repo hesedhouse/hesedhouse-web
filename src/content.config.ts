@@ -61,6 +61,7 @@ const portfolio = defineCollection({
     order: z.number().default(0),
     draft: z.boolean().default(false),
     image: z.string().optional(),
+    link: z.string().optional(),   // 있으면 카드가 이 주소로 연결(라이브 서비스)
   }),
 });
 
