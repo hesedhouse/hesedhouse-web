@@ -148,7 +148,7 @@ footer p{margin:0 0 6px;max-width:900px}
       <div class="row2"><select id="sido"></select><select id="sigungu"></select></div>
       <label class="chk"><input type="checkbox" id="incProv" checked> 시·도 단위(광역) 사업도 함께 보기</label>
     </div>
-    <div class="f"><label class="t">창업 단계 · 업력</label>
+    <div class="f"><label class="t">창업 단계 · 업력 <small>다시 누르면 해제</small></label>
       <div class="seg" id="stage" data-v="3">
         <button data-v="pre">예비창업</button><button data-v="3">3년 이내</button><button data-v="7">3~7년</button><button data-v="10">7년 초과</button>
       </div>
@@ -237,7 +237,8 @@ function ok(d){
     if(d.sigungu){ if(st.sigungu && d.sigungu!==st.sigungu) return false; } else if(!st.incProv) return false; }
   if(!st.incOrg && (d.audience!=='biz' || d.special)) return false;
   if(d.region_only && d.region_only!==st.sido) return false;
-  if(st.stage==='pre'){ if(!d.pre) return false; }
+  if(!st.stage){ /* 업력 조건 없음 */ }
+  else if(st.stage==='pre'){ if(!d.pre) return false; }
   else { if(d.preOnly) return false; const y={ '3':[0,3],'7':[3,7],'10':[7,99] }[st.stage];
     if(d.years_max!=null && d.years_max<=y[0]) return false; if(d.years_min!=null && d.years_min>=y[1]) return false; }
   if(st.age){ const a=+st.age; if(d.age_max!=null && a>d.age_max) return false; if(d.age_min!=null && a<d.age_min) return false; }
@@ -316,15 +317,15 @@ function upd(){ writeHash(); render(); updateAlert(); }
 $('#sido').onchange=e=>{ st.sido=e.target.value; st.sigungu=''; fillSigungu(); upd(); };
 $('#sigungu').onchange=e=>{ st.sigungu=e.target.value; upd(); };
 ['incProv','women','restart','invest','incOrg','incGeneral'].forEach(k=>$('#'+k).onchange=e=>{ st[k]=e.target.checked; upd(); });
-$('#stage').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.stage=b.dataset.v; paint(); upd(); };
-$('#age').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.age=b.dataset.v; paint(); upd(); };
+$('#stage').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.stage=st.stage===b.dataset.v?'':b.dataset.v; paint(); upd(); };
+$('#age').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.age=(st.age===b.dataset.v&&b.dataset.v)?'':b.dataset.v; paint(); upd(); };
 $('#sectors').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; st.sectors=st.sectors.includes(v)?st.sectors.filter(x=>x!==v):[...st.sectors,v]; paint(); upd(); };
 $('#types').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; st.types=st.types.includes(v)?st.types.filter(x=>x!==v):[...st.types,v]; paint(); upd(); };
 let tq; $('#q').oninput=e=>{ clearTimeout(tq); tq=setTimeout(()=>{ st.q=e.target.value.trim(); upd(); },200); };
 $$('.tabs button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $('#reset').onclick=()=>{ Object.assign(st,{sido:'전국',sigungu:'',incProv:true,stage:'3',age:'',women:false,restart:false,invest:false,incOrg:false,sectors:[],types:[],incGeneral:true,q:''}); paint(); upd(); };
 $('#share').onclick=()=>{ navigator.clipboard?.writeText(location.href); $('#share').textContent='복사했습니다'; setTimeout(()=>$('#share').textContent='이 조건 링크 복사',1500); };
-function updateAlert(){ const body=`[지원사업 알림 신청]\n회사명: \n지역: ${st.sido}${st.sigungu?' '+st.sigungu:''}\n업력: ${ {pre:'예비창업','3':'3년 이내','7':'3~7년','10':'7년 초과'}[st.stage] }\n대표 나이: ${ {'':'미선택','35':'39세 이하','45':'40대','55':'50세 이상'}[st.age] }\n분야: ${st.sectors.join(', ')||'전체'}\n연락처: \n조건 링크: ${location.href}`;
+function updateAlert(){ const body=`[지원사업 알림 신청]\n회사명: \n지역: ${st.sido}${st.sigungu?' '+st.sigungu:''}\n업력: ${ {'':'미선택',pre:'예비창업','3':'3년 이내','7':'3~7년','10':'7년 초과'}[st.stage] }\n대표 나이: ${ {'':'미선택','35':'39세 이하','45':'40대','55':'50세 이상'}[st.age] }\n분야: ${st.sectors.join(', ')||'전체'}\n연락처: \n조건 링크: ${location.href}`;
   $('#alertBtn').href=`mailto:hesed@hesedhouse.net?subject=${encodeURIComponent('2027 지원사업 알림 신청')}&body=${encodeURIComponent(body)}`; }
 
 readHash(); paint(); $$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.view===view)); upd();
