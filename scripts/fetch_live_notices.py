@@ -103,12 +103,13 @@ def fetch_kstartup(key):
             end = dt(g('pbanc_rcpt_end_dt')); begin = dt(g('pbanc_rcpt_bgng_dt'))
             if end and end < TODAY.isoformat(): continue
             pid = g('pbanc_sn', 'pbanc_no', 'id') or re.sub(r'\W', '', g('biz_pbanc_nm'))[:40]
-            url = g('detl_pg_url', 'pbanc_url') or 'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do'
+            url = ('https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=' + g('pbanc_sn')) if g('pbanc_sn').isdigit() else (g('detl_pg_url', 'pbanc_url') or 'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do')
+            guide = g('biz_gdnc_url'); guide = ('https://' + guide if guide and not guide.startswith('http') else guide)
             reg = g('supt_regin') or '전국'
             regs = ['전국'] if '전국' in reg else sorted({REGION_NORM.get(r, r) for r in REGIONS if r in reg} or {reg[:10]})
             out.append(dict(id='ks:' + pid, src='K-Startup', title=g('biz_pbanc_nm', 'intg_pbanc_biz_nm'), agency=g('pbanc_ntrp_nm', 'sprv_inst'), runner=g('biz_prch_dprt_nm'),
                             regions=regs, field=g('supt_biz_clsfc'), field2='', target=g('aply_trgt'), begin=begin, end=end, span=(begin + ' ~ ' + end).strip(' ~'),
-                            url=url, apply=g('aply_mthd_onli_rcpt_istc'), posted=dt(g('pbanc_rcpt_bgng_dt')), summary=g('aply_trgt_ctnt')[:160],
+                            url=url, apply=g('aply_mthd_onli_rcpt_istc') or guide, posted=dt(g('pbanc_rcpt_bgng_dt')), summary=(g('support_ctnt') or g('aply_trgt_ctnt')).replace('\r', ' ').replace('\n', ' ')[:160],
                             tags=[t for t in [g('biz_enyy'), g('biz_trgt_age'), g('intg_pbanc_biz_nm')] if t][:6], raw_keys=sorted(it.keys()) if page == 1 and not out else None))
         if len(rows) < 100: break
         page += 1
@@ -121,9 +122,11 @@ def match_all(live, items):
     for d in items:
         for name in {d['title'], d.get('program') or ''}:
             if name: idx.append((d['id'], toks(name), norm(name), d.get('level'), d.get('sido') or ''))
+    NOT_FOR_FIRMS = re.compile(r'주관기관|운영기관|운영사|전담기관|수행기관|추천\s*공고|제안\s*모집|수요조사|협력기관|심사위원|평가위원|멘토\s*모집|강사\s*모집|기관\s*모집')   # 기업이 아니라 기관·사람을 뽑는 공고는 통합공고 사업과 맞추지 않음
     for L in live:
         lt, ln = toks(L['title']), norm(L['title'])
         hits = []
+        if NOT_FOR_FIRMS.search(L['title']): L['match'] = []; continue
         for pid, pt, pn, level, sido in idx:
             if not pt: continue
             if level == 'local' and not (sido in L['regions'] or ('전국' in L['regions'] and sido == '전국')): continue   # 지방 사업은 같은 시·도 공고만
