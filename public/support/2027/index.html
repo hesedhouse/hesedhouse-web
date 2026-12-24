@@ -298,7 +298,7 @@ function open(id){ const d=data.find(x=>x.id===id); if(!d) return;
   $('#modal').innerHTML=`<button class="x" aria-label="닫기">×</button><h3>${esc(d.title)}</h3><div class="sub">${esc(d.type)} · ${esc(region(d))} · ${d.level==='central'?'중앙부처':'지방정부'}${d.program?' · 사업명: '+esc(d.program):''}${d.goal?' · '+esc(d.goal):''}</div>
   <dl><dt>공고 예정</dt><dd>${esc(whenText(d))}${d.when_raw&&d.when!=='tbd'?' <span style="color:#888">('+esc(d.when_raw)+')</span>':''}</dd>
   <dt>지원 대상</dt><dd>${esc(d.target)||'-'}</dd><dt>지원 내용</dt><dd>${esc(d.support)||'-'}</dd><dt>사업 개요</dt><dd>${esc(d.summary)||'-'}</dd>
-  <dt>공고 예산</dt><dd>${won(d)}${d.budget_total!=null?' <span style="color:#888">(사업예산 '+d.budget_total+'억)</span>':''}</dd>
+  <dt>공고 예산</dt><dd>${won(d)}${d.budget_total!=null?' <span style="color:#888">(사업예산 '+(Math.round(d.budget_total*10)/10).toLocaleString()+'억)</span>':''}</dd>
   <dt>소관</dt><dd>${esc(d.gov)||'-'}</dd><dt>주관·전문기관</dt><dd>${esc(d.operator)||'-'}</dd>${d.note?`<dt>비고</dt><dd>${esc(d.note)}</dd>`:''}</dl>
   ${(liveBy[id]||[]).length?`<div class="note live"><b>지금 접수 중인 실제 공고 ${liveBy[id].length}건</b> (기업마당, ${esc(liveAt)} 갱신)</div><ul class="lvl">${liveBy[id].slice().sort((a,b)=>(a.d==null?9e4:a.d)-(b.d==null?9e4:b.d)).map(L=>`<li><div>${esc(L.title)}<small>${esc(L.agency)}${L.runner&&L.runner!==L.agency?' · '+esc(L.runner):''} · ${esc((L.regions||[]).join('·'))}${L.end?' · 접수 '+esc(L.span):''}</small></div><a href="${esc(L.url)}" target="_blank" rel="noopener">${ddText(L)} · 공고 보기 ↗</a></li>`).join('')}</ul>`
    :`<div class="note">아직 실제 모집공고가 뜨지 않았습니다(기업마당 기준, ${esc(liveAt||'갱신 전')}). 공고가 뜨는 달에 이 페이지에 자동으로 붙습니다.</div>`}
