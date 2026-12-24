@@ -154,6 +154,8 @@ def main():
             live += [k for k in ks if norm(k['title']) not in seen]
         except Exception as e: errors.append('kstartup: ' + str(e)[:200]); print(errors[-1])
     else: errors.append('kstartup: 키 없음')
+    if not live:
+        print('가져온 공고가 없어 live.json 을 덮어쓰지 않습니다:', errors); sys.exit(1)   # 키 없음·API 장애 때 빈 파일로 덮어쓰기 방지
     live = match_all(live, items)
     live.sort(key=lambda x: (x['end'] or '9999', x['title']))
     out = dict(fetched_at=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), count=len(live), matched=sum(1 for x in live if x['match']), errors=errors, items=live)
