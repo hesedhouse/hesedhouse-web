@@ -93,6 +93,27 @@ table.list td.ttl:hover{color:var(--mint-deep)}
 .btn.line{border-color:var(--line);color:var(--ink);background:#fff}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--gray)}
 footer p{margin:0 0 6px;max-width:900px}
+/* live */
+.lb{background:var(--mint-tint);color:var(--deep);font-weight:700}
+.lv{display:flex;flex-direction:column;gap:6px;text-align:left}
+.lv .dd{font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;background:#eef0f2;color:#333}
+.lv .dd.soon{background:#ffe9e6;color:#b42318}
+.lv .dd.ok{background:var(--mint-tint);color:var(--deep)}
+.lv h4{margin:2px 0 0}
+.lv .go{margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lv .go a{font-size:13px;font-weight:700;color:var(--deep);text-decoration:none;border:1px solid var(--deep);border-radius:8px;padding:5px 10px}
+.lv .go a:hover{background:var(--mint-tint)}
+.lv .mt{font-size:12px;color:var(--gray)}
+.lv .mt button{border:0;background:none;color:var(--deep);font-weight:700;cursor:pointer;padding:0;font-size:12px;text-decoration:underline}
+.strip{border:1px solid var(--deep);border-radius:14px;padding:14px 16px 12px;margin-bottom:22px;background:#f7fefc}
+.strip h3{margin:0 0 10px}
+.strip h3 .pill{margin-right:8px}
+.strip .more{margin-top:10px}
+.modal .lvl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.modal .lvl li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.modal .lvl small{display:block;color:var(--gray);font-size:12px;margin-top:2px}
+.modal .lvl a{font-weight:700;color:var(--deep);text-decoration:none;white-space:nowrap}
+.note.live{background:#f7fefc;border-color:var(--deep)}
 /* modal */
 .dim{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
 .dim.on{display:flex}
@@ -155,7 +176,7 @@ footer p{margin:0 0 6px;max-width:900px}
   <section>
     <div class="cnt">
       <div><div class="n">522건 중 <b id="n">0</b>건</div><div class="sub" id="sum"></div></div>
-      <div class="tabs"><button class="on" data-view="cal">월별 달력</button><button data-view="list">목록</button></div>
+      <div class="tabs"><button class="on" data-view="cal">월별 달력</button><button data-view="list">목록</button><button data-view="live">접수 중 <b id="nl">…</b></button></div>
     </div>
     <div id="out"></div>
 
@@ -179,8 +200,14 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const SECTORS=['제조','IT·AI','콘텐츠·문화·관광','농식품·산림·해양','바이오·헬스','기후·환경·에너지','방산·우주·항공','사회적경제','글로벌'];
 const TYPES=['사업화','융자·보증','R&D','공간·보육','교육·컨설팅','행사·네트워크','글로벌','인력'];
 const MONTHS=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
-let data=[], view='cal';
+let data=[], view='cal', live=[], liveAt='', liveBy={};
+const pLive=fetch('live.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
 try{ const r=await fetch('data.json',{cache:'no-cache'}); data=(await r.json()).items; }catch(e){ $('#out').innerHTML='<div class="empty">데이터를 불러오지 못했습니다. 새로고침해 주세요.</div>'; return; }
+const FIELD2TYPE={'금융':'융자·보증','기술':'R&D','인력':'인력','수출':'글로벌','창업':'사업화','내수':'사업화','경영':'교육·컨설팅'};
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+function dday(end){ if(!end) return null; const e=new Date(end+'T00:00:00'); return Math.round((e-TODAY)/86400000); }
+function setLive(j){ if(!j||!Array.isArray(j.items)) return; live=j.items; liveAt=j.fetched_at||''; liveBy={};
+  live.forEach(L=>{ L.d=dday(L.end); L.ty=FIELD2TYPE[L.field]||''; L.org=/주관기관|운영기관|운영사|수행기관/.test(L.title)||/마을기업|사회적기업/.test(L.target); (L.match||[]).forEach(id=>(liveBy[id]=liveBy[id]||[]).push(L)); }); }
 data.forEach(d=>{ d.preOnly = d.pre && !/창업기업|기창업|창업자|업력|년\s*(이내|미만|이하)|기업/.test(d.target.replace(/예비\s*창업자/g,'')); });
 
 // 지역 목록
@@ -193,11 +220,11 @@ $('#types').innerHTML=TYPES.map(s=>`<button type="button" data-v="${s}">${s}</bu
 
 // 상태
 const st={sido:'전국',sigungu:'',incProv:true,stage:'3',age:'',women:false,restart:false,invest:false,incOrg:false,sectors:[],types:[],incGeneral:true,q:''};
-function readHash(){ try{ const h=location.hash.slice(1); if(!h) return; const p=new URLSearchParams(h);
+function readHash(){ try{ const h=location.hash.slice(1); if(!h) return; const p=new URLSearchParams(h); if(p.has('view')) view=p.get('view');
   for(const k of Object.keys(st)){ if(!p.has(k)) continue; const v=p.get(k);
     if(typeof st[k]==='boolean') st[k]=v==='1'; else if(Array.isArray(st[k])) st[k]=v?v.split(','):[]; else st[k]=v; } }catch(e){} }
 function writeHash(){ const p=new URLSearchParams(); for(const k of Object.keys(st)){ const v=st[k]; if(typeof v==='boolean'){ if(v) p.set(k,'1'); } else if(Array.isArray(v)){ if(v.length) p.set(k,v.join(',')); } else if(v) p.set(k,v); }
-  history.replaceState(null,'','#'+p.toString()); }
+  if(view!=='cal') p.set('view',view); history.replaceState(null,'','#'+p.toString()); }
 function paint(){ $('#sido').value=st.sido; fillSigungu(); $('#sigungu').value=st.sigungu; $('#incProv').checked=st.incProv;
   $$('#stage button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.stage)); $$('#age button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.age));
   ['women','restart','invest','incOrg','incGeneral'].forEach(k=>$('#'+k).checked=st[k]);
@@ -225,9 +252,33 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const won=d=>d.budget?(d.budget>=1?(Math.round(d.budget*10)/10).toLocaleString()+'억':Math.round(d.budget*10000).toLocaleString()+'만원'):(d.budget_total?'사업예산 '+(Math.round(d.budget_total*10)/10).toLocaleString()+'억':(d.budget_raw&&/비예산/.test(d.budget_raw)?'비예산':'-'));
 const region=d=>d.level==='central'?'전국':(d.sigungu||d.sido+' 광역');
 function whenText(d){ if(d.when==='always') return '상시'; if(d.when==='tbd') return d.when_raw&&d.when_raw!=='-'?d.when_raw:'공고 시기 미정'; return (d.when==='now'?"’26.":"’27.")+d.months.map(m=>m+'월').join('·'); }
-function card(d){ return `<button class="card" data-id="${d.id}"><div class="tp"><span class="m">${esc(d.type)}</span><span class="r">${esc(region(d))}</span>${d.level==='central'?'<span>중앙부처</span>':''}</div><h4>${esc(d.title)}</h4><div class="tg">${esc(d.target)}</div><div class="bt"><span>${esc(d.gov.split(' / ')[0])}</span><span>공고예산 <b>${won(d)}</b></span></div></button>`; }
+function card(d){ const n=(liveBy[d.id]||[]).length; return `<button class="card" data-id="${d.id}"><div class="tp"><span class="m">${esc(d.type)}</span><span class="r">${esc(region(d))}</span>${d.level==='central'?'<span>중앙부처</span>':''}${n?`<span class="lb">지금 접수 중 ${n}건</span>`:''}</div><h4>${esc(d.title)}</h4><div class="tg">${esc(d.target)}</div><div class="bt"><span>${esc(d.gov.split(' / ')[0])}</span><span>공고예산 <b>${won(d)}</b></span></div></button>`; }
 
-function render(){ const rows=data.filter(ok); $('#n').textContent=rows.length;
+function liveOk(L){ const rs=L.regions||[];
+  if(st.sido==='전국'){ if(!rs.includes('전국')) return false; }
+  else { const hay=L.title+' '+L.agency+' '+L.runner;
+    if(st.sigungu && hay.includes(st.sigungu)) { /* 시·군·구 이름이 있는 공고는 항상 */ }
+    else if(!(rs.includes('전국')||rs.includes(st.sido))) return false;
+    else if(st.sigungu && !st.incProv && !rs.includes('전국')) return false; }
+  if(!st.incOrg && L.org) return false;
+  if(st.types.length && !st.types.includes(L.ty)) return false;
+  if(st.q){ const q=st.q.toLowerCase(); if(!(L.title+' '+L.agency+' '+L.runner+' '+(L.summary||'')).toLowerCase().includes(q)) return false; }
+  return true; }
+function ddText(L){ if(L.d==null) return L.span?esc(L.span):'마감 미정'; if(L.d<0) return '마감'; if(L.d===0) return '오늘 마감'; return 'D-'+L.d; }
+function liveCard(L){ const m=(L.match||[]).map(id=>data.find(x=>x.id===id)).filter(Boolean)[0];
+  return `<div class="card lv"><div class="tp"><span class="dd ${L.d!=null&&L.d<=7?'soon':L.d!=null?'ok':''}">${ddText(L)}</span><span class="m">${esc(L.ty||L.field)}</span><span class="r">${esc((L.regions||[]).join('·'))}</span><span>${esc(L.src)}</span></div>
+  <h4>${esc(L.title)}</h4><div class="tg">${esc(L.agency)}${L.runner&&L.runner!==L.agency?' · '+esc(L.runner):''}${L.end?' · 접수 '+esc(L.span):''}</div>
+  ${m?`<div class="mt">통합공고: <button type="button" data-id="${m.id}">${esc(m.title)}</button></div>`:''}
+  <div class="go"><a href="${esc(L.url)}" target="_blank" rel="noopener">공고 보기 ↗</a>${L.apply&&/^https?:/.test(L.apply)?`<a href="${esc(L.apply)}" target="_blank" rel="noopener">접수처 ↗</a>`:''}</div></div>`; }
+function liveRows(){ const loc=L=>st.sigungu&&(L.title+' '+L.agency+' '+L.runner).includes(st.sigungu)?0:1;
+  return live.filter(L=>liveOk(L)&&!(L.d!=null&&L.d<0)).sort((a,b)=>loc(a)-loc(b)||(a.d==null?9e4:a.d)-(b.d==null?9e4:b.d)||a.title.localeCompare(b.title)); }
+function renderLive(rows){ if(!live.length){ $('#out').innerHTML='<div class="empty">접수 중 공고 데이터를 아직 불러오지 못했습니다.</div>'; return; }
+  if(!rows.length){ $('#out').innerHTML='<div class="empty">이 조건으로 지금 접수 중인 공고가 없습니다. 지역이나 유형을 넓혀 보세요.</div>'; return; }
+  const g=[['이번 주 마감','7일 이내',rows.filter(L=>L.d!=null&&L.d<=7)],['곧 마감','8~30일',rows.filter(L=>L.d!=null&&L.d>7&&L.d<=30)],['한 달 이상 남음','',rows.filter(L=>L.d!=null&&L.d>30)],['상시 · 마감 미정','예산 소진 시까지 등',rows.filter(L=>L.d==null)]].filter(x=>x[2].length);
+  $('#out').innerHTML=`<div class="note live">기업마당(bizinfo.go.kr)에 올라온 실제 모집공고입니다 (${esc(liveAt)} 갱신, 매일 아침 갱신). 업력·대표 나이·분야 조건은 공고마다 달라 여기엔 적용되지 않습니다. 공고 보기에서 확인하세요.</div>`+
+    g.map(([h,k,b])=>`<section class="month"><h3>${esc(h)} <span class="pill">${b.length}건</span><span class="k">${esc(k)}</span></h3><div class="cards">${b.map(liveCard).join('')}</div></section>`).join(''); }
+function render(){ const rows=data.filter(ok); $('#n').textContent=rows.length; const lr=live.length?liveRows():[]; $('#nl').textContent=live.length?lr.length:'…';
+  if(view==='live'){ $('#sum').textContent=`지금 접수 중 ${lr.length}건 · 마감 빠른 순 · 기업마당 기준`; renderLive(lr); return; }
   const c=rows.filter(d=>d.level==='central').length; $('#sum').textContent=`중앙부처 ${c}건 · 지방정부 ${rows.length-c}건 · 공고 시기순`;
   if(!rows.length){ $('#out').innerHTML='<div class="empty">조건에 맞는 사업이 없습니다. 지역이나 분야를 넓혀 보세요.</div>'; return; }
   if(view==='list'){ $('#out').innerHTML=`<table class="list"><thead><tr><th>공고 예정</th><th>사업</th><th>유형</th><th>지역</th><th>대상</th><th>공고예산</th><th>소관</th></tr></thead><tbody>`+
@@ -236,7 +287,9 @@ function render(){ const rows=data.filter(ok); $('#n').textContent=rows.length;
   for(let m=1;m<=12;m++){ const b=rows.filter(d=>d.when==='month'&&d.months.includes(m)); if(b.length) buckets.push([MONTHS[m-1],'’27년 공고 예정',b]); }
   const al=rows.filter(d=>d.when==='always'); if(al.length) buckets.push(['상시 · 수시','언제든 신청',al]);
   const tb=rows.filter(d=>d.when==='tbd'); if(tb.length) buckets.push(['시기 미정','공고 뜨면 알림',tb]);
-  $('#out').innerHTML=buckets.map(([h,k,b])=>`<section class="month"><h3>${esc(h)} <span class="pill">${b.length}건</span><span class="k">${esc(k)}</span></h3><div class="cards">${b.sort((a,c)=>(c.budget||0)-(a.budget||0)).map(card).join('')}</div></section>`).join(''); }
+  const top=lr.filter(L=>L.d!=null&&L.d>=1).slice(0,4);
+  const strip=top.length?`<section class="strip"><h3>지금 접수 중 <span class="pill">${lr.length}건</span><span class="k">실제 모집공고 · 마감 빠른 순</span></h3><div class="cards">${top.map(liveCard).join('')}</div><div class="more"><button class="btn line" type="button" data-go="live">접수 중 공고 ${lr.length}건 모두 보기</button></div></section>`:'';
+  $('#out').innerHTML=strip+buckets.map(([h,k,b])=>`<section class="month"><h3>${esc(h)} <span class="pill">${b.length}건</span><span class="k">${esc(k)}</span></h3><div class="cards">${b.sort((a,c)=>(c.budget||0)-(a.budget||0)).map(card).join('')}</div></section>`).join(''); }
 function sortKey(a,b){ const o=d=>d.when==='now'?0:d.when==='month'?Math.min(...d.months):d.when==='always'?50:60; return o(a)-o(b)||(b.budget||0)-(a.budget||0); }
 
 // 상세
@@ -247,14 +300,16 @@ function open(id){ const d=data.find(x=>x.id===id); if(!d) return;
   <dt>지원 대상</dt><dd>${esc(d.target)||'-'}</dd><dt>지원 내용</dt><dd>${esc(d.support)||'-'}</dd><dt>사업 개요</dt><dd>${esc(d.summary)||'-'}</dd>
   <dt>공고 예산</dt><dd>${won(d)}${d.budget_total!=null?' <span style="color:#888">(사업예산 '+d.budget_total+'억)</span>':''}</dd>
   <dt>소관</dt><dd>${esc(d.gov)||'-'}</dd><dt>주관·전문기관</dt><dd>${esc(d.operator)||'-'}</dd>${d.note?`<dt>비고</dt><dd>${esc(d.note)}</dd>`:''}</dl>
-  <div class="note">통합공고 기준 정보입니다. 실제 모집공고(대상 세부 요건 · 지원 한도 · 마감일)는 공고가 뜨는 달에 아래에서 확인하세요.</div>
-  <div class="acts"><a class="btn mint" target="_blank" rel="noopener" href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schStr=${q}">K-Startup에서 공고 찾기</a><a class="btn line" target="_blank" rel="noopener" href="https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do?searchKeyword=${q}">기업마당에서 찾기</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}+2027+공고">구글 검색</a><button class="btn line" id="cp" type="button">사업명 복사</button></div>`;
+  ${(liveBy[id]||[]).length?`<div class="note live"><b>지금 접수 중인 실제 공고 ${liveBy[id].length}건</b> (기업마당, ${esc(liveAt)} 갱신)</div><ul class="lvl">${liveBy[id].slice().sort((a,b)=>(a.d==null?9e4:a.d)-(b.d==null?9e4:b.d)).map(L=>`<li><div>${esc(L.title)}<small>${esc(L.agency)}${L.runner&&L.runner!==L.agency?' · '+esc(L.runner):''} · ${esc((L.regions||[]).join('·'))}${L.end?' · 접수 '+esc(L.span):''}</small></div><a href="${esc(L.url)}" target="_blank" rel="noopener">${ddText(L)} · 공고 보기 ↗</a></li>`).join('')}</ul>`
+   :`<div class="note">아직 실제 모집공고가 뜨지 않았습니다(기업마당 기준, ${esc(liveAt||'갱신 전')}). 공고가 뜨는 달에 이 페이지에 자동으로 붙습니다.</div>`}
+  <div class="acts">${d.level==='central'?`<a class="btn line" target="_blank" rel="noopener" href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do">K-Startup 공고 목록</a>`:''}<a class="btn line" target="_blank" rel="noopener" href="https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do?searchKeyword=${q}">기업마당 검색</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}+2027+공고">구글 검색</a><button class="btn line" id="cp" type="button">사업명 복사</button></div>`;
   $('#dim').classList.add('on'); document.body.style.overflow='hidden';
   $('#cp').onclick=()=>{ navigator.clipboard?.writeText(d.title); $('#cp').textContent='복사됨'; }; }
 function close(){ $('#dim').classList.remove('on'); document.body.style.overflow=''; }
 $('#dim').addEventListener('click',e=>{ if(e.target.id==='dim'||e.target.classList.contains('x')) close(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
-$('#out').addEventListener('click',e=>{ const t=e.target.closest('[data-id]'); if(t) open(t.dataset.id); });
+$('#out').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ setView(g.dataset.go); return; } const t=e.target.closest('[data-id]'); if(t){ if(t.closest('.modal')) return; open(t.dataset.id); } });
+function setView(v){ view=v; $$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.view===v)); writeHash(); render(); window.scrollTo({top:$('.cnt').offsetTop-70,behavior:'smooth'}); }
 
 // 이벤트
 function upd(){ writeHash(); render(); updateAlert(); }
@@ -266,13 +321,14 @@ $('#age').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.age
 $('#sectors').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; st.sectors=st.sectors.includes(v)?st.sectors.filter(x=>x!==v):[...st.sectors,v]; paint(); upd(); };
 $('#types').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; st.types=st.types.includes(v)?st.types.filter(x=>x!==v):[...st.types,v]; paint(); upd(); };
 let tq; $('#q').oninput=e=>{ clearTimeout(tq); tq=setTimeout(()=>{ st.q=e.target.value.trim(); upd(); },200); };
-$$('.tabs button').forEach(b=>b.onclick=()=>{ view=b.dataset.view; $$('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+$$('.tabs button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $('#reset').onclick=()=>{ Object.assign(st,{sido:'전국',sigungu:'',incProv:true,stage:'3',age:'',women:false,restart:false,invest:false,incOrg:false,sectors:[],types:[],incGeneral:true,q:''}); paint(); upd(); };
 $('#share').onclick=()=>{ navigator.clipboard?.writeText(location.href); $('#share').textContent='복사했습니다'; setTimeout(()=>$('#share').textContent='이 조건 링크 복사',1500); };
 function updateAlert(){ const body=`[지원사업 알림 신청]\n회사명: \n지역: ${st.sido}${st.sigungu?' '+st.sigungu:''}\n업력: ${ {pre:'예비창업','3':'3년 이내','7':'3~7년','10':'7년 초과'}[st.stage] }\n대표 나이: ${ {'':'미선택','35':'39세 이하','45':'40대','55':'50세 이상'}[st.age] }\n분야: ${st.sectors.join(', ')||'전체'}\n연락처: \n조건 링크: ${location.href}`;
   $('#alertBtn').href=`mailto:hesed@hesedhouse.net?subject=${encodeURIComponent('2027 지원사업 알림 신청')}&body=${encodeURIComponent(body)}`; }
 
-readHash(); paint(); upd();
+readHash(); paint(); $$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.view===view)); upd();
+pLive.then(j=>{ setLive(j); render(); });
 })();
 </script>
 </body>

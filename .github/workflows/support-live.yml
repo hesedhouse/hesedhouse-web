@@ -1,0 +1,35 @@
+name: Support navigator live notices
+
+on:
+  schedule:
+    # 매일 한국시간 06:40 (UTC 21:40 전날) — 기업마당 접수 중 공고를 받아 live.json 갱신
+    - cron: '40 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch live notices
+        env:
+          BIZINFO_KEY: ${{ secrets.BIZINFO_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python scripts/fetch_live_notices.py public/support/2027/live.json public/support/2027/data.json
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain public/support/2027/live.json)" ]; then
+            git config user.name "hesed-dynasty-bot"
+            git config user.email "hesed@hesedhouse.net"
+            git add public/support/2027/live.json
+            git commit -m "support: 접수 중 공고 갱신 $(date -u -d '+9 hours' +%Y-%m-%d)"
+            git push
+          else
+            echo "변경 없음"
+          fi
