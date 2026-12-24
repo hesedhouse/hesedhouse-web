@@ -114,6 +114,37 @@ footer p{margin:0 0 6px;max-width:900px}
 .modal .lvl small{display:block;color:var(--gray);font-size:12px;margin-top:2px}
 .modal .lvl a{font-weight:700;color:var(--deep);text-decoration:none;white-space:nowrap}
 .note.live{background:#f7fefc;border-color:var(--deep)}
+/* mobile */
+.mbar{display:none}
+.mapply{display:none}
+@media (max-width:900px){
+  .hero{padding:22px 0 16px}
+  .hero h1{font-size:24px;line-height:1.25}
+  .hero p{font-size:14px}
+  .hero .meta{display:none}
+  .layout{gap:14px;padding-bottom:40px}
+  .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .mbar .sum{flex:1;min-width:0;font-size:13px;line-height:1.35}
+  .mbar .sum b{display:block;font-size:12px;color:var(--mint-deep)}
+  .mbar .sum span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .mbar button{white-space:nowrap;padding:8px 12px;font-size:13px}
+  .panel{display:none}
+  .panel.open{display:block;position:fixed;inset:0;z-index:50;border-radius:0;border:0;overflow:auto;padding:16px 16px 96px;max-height:none}
+  .panel.open h2{position:sticky;top:-16px;background:#fff;padding:12px 0;margin:-16px 0 10px;z-index:1;border-bottom:1px solid var(--line)}
+  .panel.open .mapply{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:51;padding:14px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .cnt .n{font-size:22px}
+  .tabs{display:flex;width:100%}
+  .tabs button{flex:1;padding:10px 6px}
+  .cards{grid-template-columns:1fr}
+  .strip{padding:12px 12px 10px}
+  .dim{align-items:flex-end;padding:0}
+  .modal{border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;padding:20px 18px 24px}
+  .modal dl{grid-template-columns:1fr;gap:2px 0}
+  .modal dt{margin-top:10px}
+  .modal .lvl li{grid-template-columns:1fr}
+  .modal .acts{position:sticky;bottom:-24px;background:#fff;padding-bottom:8px}
+  .cta{padding:20px 18px}
+}
 /* modal */
 .dim{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
 .dim.on{display:flex}
@@ -142,6 +173,7 @@ footer p{margin:0 0 6px;max-width:900px}
 </div></section>
 
 <main class="wrap layout">
+  <div class="mbar" id="mbar"><div class="sum"><b>우리 회사 조건</b><span id="msum"></span></div><button class="btn mint" id="mopen" type="button">조건 바꾸기</button></div>
   <aside class="panel" id="panel">
     <h2>우리 회사 조건 <button id="reset" type="button">초기화</button></h2>
     <div class="f"><label class="t">사업장 지역 <small>중앙부처(전국) 사업은 항상 포함</small></label>
@@ -171,6 +203,7 @@ footer p{margin:0 0 6px;max-width:900px}
     <div class="f"><label class="t">지원 유형</label><div class="chips" id="types"></div></div>
     <div class="f"><label class="t">검색</label><input type="text" id="q" placeholder="사업명 · 기관 · 내용"></div>
     <button class="btn line" id="share" type="button" style="width:100%">이 조건 링크 복사</button>
+    <button class="btn mint mapply" id="mapply" type="button">결과 보기</button>
   </aside>
 
   <section>
@@ -308,12 +341,16 @@ function open(id){ const d=data.find(x=>x.id===id); if(!d) return;
   $('#cp').onclick=()=>{ navigator.clipboard?.writeText(d.title); $('#cp').textContent='복사됨'; }; }
 function close(){ $('#dim').classList.remove('on'); document.body.style.overflow=''; }
 $('#dim').addEventListener('click',e=>{ if(e.target.id==='dim'||e.target.classList.contains('x')) close(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ close(); openPanel(false); } });
 $('#out').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ setView(g.dataset.go); return; } const t=e.target.closest('[data-id]'); if(t){ if(t.closest('.modal')) return; open(t.dataset.id); } });
 function setView(v){ view=v; $$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.view===v)); writeHash(); render(); window.scrollTo({top:$('.cnt').offsetTop-70,behavior:'smooth'}); }
 
 // 이벤트
-function upd(){ writeHash(); render(); updateAlert(); }
+function updateBar(){ const n=$('#n').textContent; const stg={'':'업력 무관',pre:'예비창업','3':'3년 이내','7':'3~7년','10':'7년 초과'}[st.stage]; const age={'':'',35:'39세 이하',45:'40대',55:'50세 이상'}[st.age];
+  $('#msum').textContent=[st.sido==='전국'?'전국(중앙부처)':st.sido+(st.sigungu?' '+st.sigungu:''),stg,age,st.sectors.length?st.sectors.join('·'):'전체 분야'].filter(Boolean).join(' · ')+` · ${n}건`; $('#mapply').textContent=`${n}건 보기`; }
+function openPanel(o){ $('#panel').classList.toggle('open',o); document.body.style.overflow=o?'hidden':''; if(!o) window.scrollTo({top:$('.cnt').offsetTop-70}); }
+$('#mopen').onclick=()=>openPanel(true); $('#mapply').onclick=()=>openPanel(false);
+function upd(){ writeHash(); render(); updateAlert(); updateBar(); }
 $('#sido').onchange=e=>{ st.sido=e.target.value; st.sigungu=''; fillSigungu(); upd(); };
 $('#sigungu').onchange=e=>{ st.sigungu=e.target.value; upd(); };
 ['incProv','women','restart','invest','incOrg','incGeneral'].forEach(k=>$('#'+k).onchange=e=>{ st[k]=e.target.checked; upd(); });
@@ -329,7 +366,7 @@ function updateAlert(){ const body=`[지원사업 알림 신청]\n회사명: \n�
   $('#alertBtn').href=`mailto:hesed@hesedhouse.net?subject=${encodeURIComponent('2027 지원사업 알림 신청')}&body=${encodeURIComponent(body)}`; }
 
 readHash(); paint(); $$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.view===view)); upd();
-pLive.then(j=>{ setLive(j); render(); });
+pLive.then(j=>{ setLive(j); render(); updateBar(); });
 })();
 </script>
 </body>
